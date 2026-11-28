@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R.G. Manalo Scaffolding Rentals | Scaffolding & Construction Equipment</title>
+  <meta name="description" content="Affordable, safety-tested scaffolding and construction equipment for rent in Pampanga and long-distance project sites. Serving clients since 1995." />
+  <meta property="og:title" content="R.G. Manalo Scaffolding Rentals" />
+  <meta property="og:description" content="Strong foundations start with reliable scaffolding. Trusted since 1995. Rent in Pampanga and Luzon-wide." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <a href="https://www.facebook.com/" target="_blank" rel="noopener" class="sticky-facebook" aria-label="Visit our Facebook page">
+    <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+  </a>
+
+  <div class="fullscreen-overlay" id="fullscreenOverlay">
+    <button class="close-full" id="closeFullscreen">&times;</button>
+    <img src="" alt="Fullscreen view" id="fullscreenImg" />
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="R.G. Manalo Scaffolding Rentals logo" />
+        <span class="logo-text">R.G. Manalo Scaffolding Rentals</span>
+      </a>
+      <nav class="nav" id="mainNav">
+        <ul class="nav-list" id="navList">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="equipment.html">Equipment</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary btn-cta-nav">Request a Quote</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-controls="navList" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== SPLIT HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-label">Pampanga &amp; Any Point of Luzon Equipment Rental</span>
+        <h1>Strong Foundations<br />Start With <br>Reliable Scaffolding</h1>
+        <p>Affordable, safety-tested scaffolding and construction equipment for rent in Pampanga and long-distance project sites.</p>
+        <div class="hero-actions">
+          <a href="contact.html" class="btn btn-primary">Request a Quote</a>
+          <a href="equipment.html" class="btn btn-outline">View Equipment</a>
+        </div>
+
+        <!-- 4 trust items -->
+        <div class="hero-trust">
+          <div class="hero-trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Safety-Tested Equipment</span>
+          </div>
+          <div class="hero-trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+            <span>Luzon-Wide Delivery</span>
+          </div>
+          <div class="hero-trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <span>Flexible Rentals</span>
+          </div>
+          <div class="hero-trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            <span>NC II Certified Erectors</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-visual-inner">
+          <video autoplay muted loop playsinline id="heroVideo">
+            <source src="videos/hero-video.mp4" type="video/mp4" />
+          </video>
+          <img src="images/hero-bg.png" alt="Construction scaffolding equipment" style="display:none;" id="heroFallbackImg" />
+        </div>
+        <div class="hero-visual-badge">
+          <div class="badge-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+          </div>
+          <div class="badge-text">
+            <strong>Serving Since 1995</strong>
+            <span>Trusted local supplier</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="about-image">
+        <img src="images/about.png" alt="Scaffolding structure" />
+      </div>
+      <div class="about-text">
+        <h2>Built to Support Your Project</h2>
+        <p>Since <strong>1995</strong>, R.G. Manalo Scaffolding Rentals has been providing dependable scaffolding and construction equipment to contractors, builders, and project owners in Porac, Pampanga and across Luzon.</p>
+        <p>After more than three decades in the industry, our commitment remains the same — to provide reliable, safety-tested equipment that keeps your projects moving safely and efficiently.</p>
+        <div class="stats">
+          <div><strong>Reliable Equipment</strong><span>Quality materials</span></div>
+          <div><strong>Construction Ready</strong><span>For any project</span></div>
+          <div><strong>Flexible Rental</strong><span>Options to suit you</span></div>
+          <div><strong>NC II Certified</strong><span>Erection &amp; dismantling</span></div>
+        </div>
+        <a href="about.html" class="btn btn-navy">Learn More About Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED EQUIPMENT ===== -->
+  <section class="gallery">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-title">Featured Equipment</h2>
+        <p class="section-sub">A quick look at some of our available scaffolding and construction equipment.</p>
+      </div>
+      <div class="gallery-grid" id="homeGalleryGrid"></div>
+      <div class="text-center" style="margin-top:36px;">
+        <a href="equipment.html" class="btn btn-navy">View All Equipment</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ERECTION & DISMANTLING (NC II) ===== -->
+  <section class="erection-strip">
+    <div class="container erection-strip-inner">
+
+      <!-- LEFT: Image (dismantling.png) -->
+      <div class="es-image-wrap">
+        <div class="es-image">
+          <img src="images/dismantling.png" alt="NC II certified scaffolding erection and dismantling team" />
+        </div>
+        <div class="es-nc-badge">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          NC II Certified
+        </div>
+      </div>
+
+      <!-- RIGHT: Content -->
+      <div class="es-content">
+        <span class="es-badge">Professional Service</span>
+        <h2>Erection &amp; Dismantling <span class="accent"><br>(NC II Certificate with Working at Height)</span></h2>
+        <p>Need help setting up or taking down your scaffolding? Our NC II certified erectors are available to install and dismantle scaffolding safely and correctly on your project site.</p>
+        <ul class="es-list">
+          <li>
+            <svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>
+            Professional scaffolding erection
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>
+            Safe dismantling &amp; teardown
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>
+            NC II certified erectors
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>
+            Available on Luzon-wide sites
+          </li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary">Inquire About This Service</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== MARQUEE ===== -->
+  <section class="marquee-section">
+    <div class="marquee-wrapper">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED CTA ===== -->
+  <section class="featured-cta">
+    <div class="container">
+      <h2>Need Scaffolding for Your Next Project?</h2>
+      <p>Tell us what equipment you need and our team can help you with your rental requirements.</p>
+      <a href="contact.html" class="btn btn-primary btn-large">Request a Quote</a>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-sub">Quick answers to common questions about our scaffolding and equipment rental service.</p>
+      </div>
+      <div class="faq-list" id="faqList">
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>What areas do you serve?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>We are based in Porac, Pampanga and serve clients throughout Pampanga and nearby provinces. We also deliver to long-distance project sites across Luzon.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Do you offer installation and dismantling services?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. Our <strong>NC II certified erectors</strong> can handle both erection and dismantling of scaffolding on your project site. Just let us know your requirements when you request a quote.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>What equipment do you have available for rent?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>We offer scaffolding pipes (BS 1139), fixed and swivel clamps, steel planks, base plates, couplers, beam clamps, tie rods, and other related construction equipment. Visit our <a href="equipment.html">Equipment page</a> for the full list.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>How long have you been in the business?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>We have been serving contractors and builders since <strong>1995</strong> — over 30 years of experience providing reliable scaffolding and construction equipment rentals.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>How do I get a quote?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Simply <a href="contact.html">contact us</a> with your project details — the equipment you need, quantity, rental duration, and site location. Our team will get back to you with availability and pricing.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <h2>Let's Build Your Project Together</h2>
+        <p><strong>R.G. Manalo Scaffolding Rentals</strong></p>
+        <p>
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <span>136 Brgy. Balubad, Porac, Pampanga, Philippines</span>
+        </p>
+        <p>
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          <span>+63 917 204 5971<br />+63 918 901 3173</span>
+        </p>
+        <p>
+          <span class="contact-icon fb" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </span>
+          <span>Facebook / Messenger</span>
+        </p>
+        <div style="margin-top:20px;">
+          <a href="contact.html" class="btn btn-primary">Get in Touch</a>
+        </div>
+      </div>
+      <div>
+        <div class="map-container">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3850.123456789012!2d120.543!3d15.071!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTXCsDA0JzE1LjYiTiAxMjDCsDMyJzM0LjgiRQ!5e0!3m2!1sen!2sph!4v1700000000000" 
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="R.G. Manalo Scaffolding Rentals location"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-logo">
+          <img src="images/logo.png" alt="R.G. Manalo Scaffolding Rentals logo" />
+          <span style="font-weight:700;color:#fff;font-family:'Barlow Condensed',sans-serif;">R.G. Manalo Scaffolding Rental</span>
+        </div>
+        <p>Affordable, safety-tested scaffolding and construction equipment rentals in Pampanga and long-distance project sites. Trusted since 1995.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="equipment.html">Equipment</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="equipment.html">Scaffolding Rental</a></li>
+          <li><a href="equipment.html">Construction Equipment</a></li>
+          <li><a href="contact.html">Erection &amp; Dismantling (NC II)</a></li>
+          <li><a href="contact.html">Delivery &amp; Pickup</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>136 Brgy. Balubad, Porac, Pampanga</p>
+        <p>+63 917 204 5971<br />+63 918 901 3173</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 R.G. Manalo Scaffolding Rentals. All Rights Reserved. Serving Pampanga since 1995.</p>
+    </div>
+  </footer>
+
+  <div class="design-credit">
+    <div class="container credit-content">
+      <span>Design by</span>
+      <img src="images/jc-logo.png" alt="JC Tech Services logo" />
+      <span><a href="#" target="_blank">JC Tech Services</a></span>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const featuredNames = [
+        'Base Plate', 'Coupler Sleeve', 'Beam Clamp',
+        'Tie Rod with Flange Nut — 17"'
+      ];
+      const homeGrid = document.getElementById('homeGalleryGrid');
+      if (homeGrid) {
+        featuredNames.forEach((name, i) => {
+          const num = i + 1;
+          const item = document.createElement('div');
+          item.className = 'gallery-item';
+          const imgSrc = `images/gallery-${num}.jpg`;
+          item.style.backgroundImage = `url('${imgSrc}')`;
+          item.dataset.full = imgSrc;
+          item.addEventListener('click', function() { openFullscreen(this.dataset.full); });
+          const label = document.createElement('div');
+          label.className = 'gallery-label';
+          label.textContent = name;
+          item.appendChild(label);
+          homeGrid.appendChild(item);
+        });
+      }
+
+      const marqueeTrack = document.getElementById('marqueeTrack');
+      if (marqueeTrack) {
+        for (let i = 1; i <= 10; i++) {
+          const img = document.createElement('img');
+          const imgSrc = `images/marquee-${i}.jpg`;
+          img.src = imgSrc;
+          img.alt = `Equipment ${i}`;
+          img.loading = 'lazy';
+          img.dataset.full = imgSrc;
+          img.addEventListener('click', function() { openFullscreen(this.dataset.full); });
+          marqueeTrack.appendChild(img);
+        }
+        const clone = marqueeTrack.cloneNode(true);
+        marqueeTrack.parentElement.appendChild(clone);
+        clone.querySelectorAll('img').forEach(img => {
+          img.addEventListener('click', function() { openFullscreen(this.dataset.full); });
+        });
+      }
+
+      // FAQ accordion
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        if (!question) return;
+        question.addEventListener('click', function() {
+          const isOpen = item.classList.contains('open');
+          faqItems.forEach(other => {
+            if (other !== item) {
+              other.classList.remove('open');
+              const btn = other.querySelector('.faq-question');
+              if (btn) btn.setAttribute('aria-expanded', 'false');
+            }
+          });
+          if (isOpen) {
+            item.classList.remove('open');
+            question.setAttribute('aria-expanded', 'false');
+          } else {
+            item.classList.add('open');
+            question.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
