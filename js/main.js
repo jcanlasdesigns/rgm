@@ -3,10 +3,12 @@ document.addEventListener('DOMContentLoaded', function () {
   /* =========================================================
      HERO VIDEO FALLBACK
      ========================================================= */
+
   const video = document.getElementById('heroVideo');
   const fallbackImg = document.getElementById('heroFallbackImg');
 
   if (video) {
+
     video.addEventListener('error', function () {
       video.style.display = 'none';
 
@@ -16,13 +18,17 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     setTimeout(() => {
+
       if (video.readyState < 2) {
+
         video.style.display = 'none';
 
         if (fallbackImg) {
           fallbackImg.style.display = 'block';
         }
+
       }
+
     }, 3000);
   }
 
@@ -30,22 +36,39 @@ document.addEventListener('DOMContentLoaded', function () {
   /* =========================================================
      FULLSCREEN IMAGE OVERLAY
      ========================================================= */
-  const fullscreenOverlay = document.getElementById('fullscreenOverlay');
-  const fullscreenImg = document.getElementById('fullscreenImg');
-  const closeFullscreen = document.getElementById('closeFullscreen');
+
+  const fullscreenOverlay =
+    document.getElementById('fullscreenOverlay');
+
+  const fullscreenImg =
+    document.getElementById('fullscreenImg');
+
+  const closeFullscreen =
+    document.getElementById('closeFullscreen');
+
 
   window.openFullscreen = function (src) {
-    if (!fullscreenOverlay || !fullscreenImg) return;
+
+    if (!fullscreenOverlay || !fullscreenImg) {
+      return;
+    }
 
     fullscreenImg.src = src;
+
     fullscreenOverlay.classList.add('active');
+
     document.body.style.overflow = 'hidden';
   };
 
+
   function closeFullscreenFn() {
-    if (!fullscreenOverlay) return;
+
+    if (!fullscreenOverlay) {
+      return;
+    }
 
     fullscreenOverlay.classList.remove('active');
+
     document.body.style.overflow = '';
 
     if (fullscreenImg) {
@@ -53,135 +76,258 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+
   if (closeFullscreen) {
-    closeFullscreen.addEventListener('click', closeFullscreenFn);
+
+    closeFullscreen.addEventListener(
+      'click',
+      closeFullscreenFn
+    );
+
   }
+
 
   if (fullscreenOverlay) {
-    fullscreenOverlay.addEventListener('click', function (e) {
-      if (e.target === this) {
-        closeFullscreenFn();
+
+    fullscreenOverlay.addEventListener(
+      'click',
+      function (e) {
+
+        if (e.target === this) {
+          closeFullscreenFn();
+        }
+
       }
-    });
+    );
+
   }
 
+
   document.addEventListener('keydown', function (e) {
+
     if (
       e.key === 'Escape' &&
       fullscreenOverlay &&
       fullscreenOverlay.classList.contains('active')
     ) {
+
       closeFullscreenFn();
+
     }
+
   });
 
 
   /* =========================================================
-     HAMBURGER — FULL-SCREEN MOBILE MENU
+     HAMBURGER / MOBILE MENU
      ========================================================= */
-  const hamburger = document.getElementById('hamburger');
-  const navList = document.getElementById('navList');
+
+  const hamburger =
+    document.getElementById('hamburger');
+
+  const navList =
+    document.getElementById('navList');
+
 
   function closeMenu() {
-    if (!navList || !hamburger) return;
+
+    if (!navList || !hamburger) {
+      return;
+    }
 
     navList.classList.remove('open');
-    hamburger.classList.remove('active');
-    hamburger.setAttribute('aria-expanded', 'false');
 
-    document.body.classList.remove('menu-open');
+    hamburger.classList.remove('active');
+
+    hamburger.setAttribute(
+      'aria-expanded',
+      'false'
+    );
+
+    document.body.classList.remove(
+      'menu-open'
+    );
   }
+
 
   function openMenu() {
-    if (!navList || !hamburger) return;
+
+    if (!navList || !hamburger) {
+      return;
+    }
 
     navList.classList.add('open');
-    hamburger.classList.add('active');
-    hamburger.setAttribute('aria-expanded', 'true');
 
-    document.body.classList.add('menu-open');
+    hamburger.classList.add('active');
+
+    hamburger.setAttribute(
+      'aria-expanded',
+      'true'
+    );
+
+    document.body.classList.add(
+      'menu-open'
+    );
   }
+
 
   function toggleMenu() {
-    if (!navList) return;
 
-    if (navList.classList.contains('open')) {
-      closeMenu();
-    } else {
-      openMenu();
+    if (!navList) {
+      return;
     }
+
+    if (
+      navList.classList.contains('open')
+    ) {
+
+      closeMenu();
+
+    } else {
+
+      openMenu();
+
+    }
+
   }
+
 
   if (hamburger && navList) {
 
-    hamburger.setAttribute('aria-expanded', 'false');
-    hamburger.setAttribute('aria-controls', 'navList');
+    hamburger.setAttribute(
+      'aria-expanded',
+      'false'
+    );
 
-    hamburger.addEventListener('click', function (e) {
-      e.stopPropagation();
-      toggleMenu();
-    });
+    hamburger.setAttribute(
+      'aria-controls',
+      'navList'
+    );
 
-    navList.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', function () {
-        closeMenu();
-      });
-    });
 
-    document.addEventListener('click', function (e) {
-      if (!navList.classList.contains('open')) return;
+    hamburger.addEventListener(
+      'click',
+      function (e) {
 
-      if (hamburger.contains(e.target)) return;
-      if (navList.contains(e.target)) return;
+        e.stopPropagation();
 
-      closeMenu();
-    });
+        toggleMenu();
 
-    document.addEventListener('keydown', function (e) {
-      if (
-        e.key === 'Escape' &&
-        navList.classList.contains('open')
-      ) {
-        closeMenu();
       }
-    });
+    );
+
+
+    navList
+      .querySelectorAll('a')
+      .forEach(function (link) {
+
+        link.addEventListener(
+          'click',
+          function () {
+
+            closeMenu();
+
+          }
+        );
+
+      });
+
+
+    document.addEventListener(
+      'click',
+      function (e) {
+
+        if (
+          !navList.classList.contains('open')
+        ) {
+          return;
+        }
+
+        if (hamburger.contains(e.target)) {
+          return;
+        }
+
+        if (navList.contains(e.target)) {
+          return;
+        }
+
+        closeMenu();
+
+      }
+    );
+
+
+    document.addEventListener(
+      'keydown',
+      function (e) {
+
+        if (
+          e.key === 'Escape' &&
+          navList.classList.contains('open')
+        ) {
+
+          closeMenu();
+
+        }
+
+      }
+    );
+
 
     let resizeTimer;
 
-    window.addEventListener('resize', function () {
-      clearTimeout(resizeTimer);
+    window.addEventListener(
+      'resize',
+      function () {
 
-      resizeTimer = setTimeout(function () {
+        clearTimeout(resizeTimer);
 
-        if (
-          window.innerWidth > 768 &&
-          navList.classList.contains('open')
-        ) {
-          closeMenu();
-        }
+        resizeTimer = setTimeout(
+          function () {
 
-      }, 150);
-    });
+            if (
+              window.innerWidth > 768 &&
+              navList.classList.contains('open')
+            ) {
+
+              closeMenu();
+
+            }
+
+          },
+          150
+        );
+
+      }
+    );
   }
 
 
   /* =========================================================
      HEADER SCROLL STATE
      ========================================================= */
-  const header = document.getElementById('siteHeader');
+
+  const header =
+    document.getElementById('siteHeader');
 
   if (header) {
 
     function updateHeader() {
+
       const y =
         window.pageYOffset ||
         document.documentElement.scrollTop;
 
       if (y > 60) {
+
         header.classList.add('scrolled');
+
       } else {
+
         header.classList.remove('scrolled');
+
       }
+
     }
 
     updateHeader();
@@ -189,151 +335,42 @@ document.addEventListener('DOMContentLoaded', function () {
     window.addEventListener(
       'scroll',
       updateHeader,
-      { passive: true }
-    );
-  }
-
-
-  /* =========================================================
-     SCROLL ANIMATIONS
-     ========================================================= */
-  const fadeElements = document.querySelectorAll(
-    '.about, .gallery, .contact, .featured-cta, .visual-cta, .card-grid, .blog-grid, .project-grid'
-  );
-
-  if ('IntersectionObserver' in window) {
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-
-        entries.forEach(entry => {
-
-          if (entry.isIntersecting) {
-
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-
-            observer.unobserve(entry.target);
-          }
-
-        });
-
-      },
       {
-        threshold: 0.12,
-        rootMargin: '0px 0px -40px 0px'
+        passive: true
       }
     );
-
-    fadeElements.forEach(el => {
-
-      /*
-       * Important:
-       * Do not hide the project grid permanently.
-       * It will be populated by the project renderer below.
-       */
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(32px)';
-      el.style.transition =
-        'opacity 0.7s ease, transform 0.7s ease';
-
-      observer.observe(el);
-    });
   }
-
-
-  /* =========================================================
-     SMOOTH SCROLL
-     ========================================================= */
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-
-    anchor.addEventListener('click', function (e) {
-
-      const targetId = this.getAttribute('href');
-
-      if (!targetId || targetId === '#') {
-        return;
-      }
-
-      const targetEl = document.querySelector(targetId);
-
-      if (targetEl) {
-
-        e.preventDefault();
-
-        const offset = 80;
-
-        const top =
-          targetEl.getBoundingClientRect().top +
-          window.pageYOffset -
-          offset;
-
-        window.scrollTo({
-          top: top,
-          behavior: 'smooth'
-        });
-      }
-
-    });
-
-  });
-
-
-  /* =========================================================
-     ACTIVE NAV LINK
-     ========================================================= */
-  const currentPage =
-    window.location.pathname.split('/').pop() ||
-    'index.html';
-
-  document.querySelectorAll('.nav-list a').forEach(link => {
-
-    const href = link.getAttribute('href');
-
-    if (href === currentPage) {
-      link.classList.add('active');
-    }
-
-  });
 
 
   /* =========================================================
      PROJECT DATA
      ========================================================= */
 
-  /*
-   * All project information below comes from the original
-   * projects.html project list.
-   */
-
   const projects = [
 
     {
-      id: 1,
       title: 'Lipa City',
       location: 'Batangas',
       image: 'images/projects/lipa.jpg',
       additional: true,
       equipment: [
-        'Scaffolding 1.2×1.7 s40',
-        'Scaffolding 1.2×1.2 s40',
+        'Scaffolding 1.2 × 1.7 S40',
+        'Scaffolding 1.2 × 1.2 S40',
         'Base Jack .60',
         'U Head .60',
         'Catwalk',
-        'GI Pipe 2 meters s40',
-        'GI Pipe 2.5 meters s40',
-        'GI Pipe 3 meters s40',
-        'GI Pipe 5 meters s40',
+        'GI Pipe 2 meters S40',
+        'GI Pipe 2.5 meters S40',
+        'GI Pipe 3 meters S40',
+        'GI Pipe 5 meters S40',
         'Swivel Clamp'
       ]
     },
 
     {
-      id: 2,
       title: 'MC Donald Laoag City',
       location: 'Laoag City, Ilocos Norte',
       image: 'images/projects/mcdonaldlaoag.jpg',
-      additional: false,
       equipment: [
         'Scaffolding 1.7',
         'Scaffolding 1.2',
@@ -345,16 +382,14 @@ document.addEventListener('DOMContentLoaded', function () {
     },
 
     {
-      id: 3,
       title: 'UERM Medical City',
       location: 'Quezon City',
       image: 'images/projects/uerm.jpg',
-      additional: false,
       equipment: [
-        'GI Pipe 1m s40',
-        'GI Pipe 2m s40',
-        'GI Pipe 3m s40',
-        'GI Pipe 6m s40',
+        'GI Pipe 1m S40',
+        'GI Pipe 2m S40',
+        'GI Pipe 3m S40',
+        'GI Pipe 6m S40',
         'Catwalk',
         'Base Jack',
         'Fixed Clamp'
@@ -362,11 +397,9 @@ document.addEventListener('DOMContentLoaded', function () {
     },
 
     {
-      id: 4,
       title: 'The Residences',
       location: 'Angeles City, Pampanga',
       image: 'images/projects/theresidences.jpg',
-      additional: false,
       equipment: [
         'Aluma Beam 1.5m',
         'Aluma Beam 2m',
@@ -378,13 +411,11 @@ document.addEventListener('DOMContentLoaded', function () {
     },
 
     {
-      id: 5,
       title: 'Morong',
       location: 'Bataan',
       image: 'images/projects/morong.jpg',
-      additional: false,
       equipment: [
-        'Scaffolding 1.2 s40',
+        'Scaffolding 1.2 S40',
         'Shoring Jack 3.8m',
         'Base Jack',
         'U Head',
@@ -395,11 +426,9 @@ document.addEventListener('DOMContentLoaded', function () {
     },
 
     {
-      id: 6,
       title: 'Philippine Arena',
       location: 'Bulacan',
       image: 'images/projects/pharena.jpg',
-      additional: false,
       equipment: [
         'Scaffolding 1.7',
         'U Head',
@@ -411,27 +440,23 @@ document.addEventListener('DOMContentLoaded', function () {
     },
 
     {
-      id: 7,
       title: 'Advance Energy Solution',
       location: 'Sta. Rosa, Laguna',
       image: 'images/projects/advanceenergy.jpg',
-      additional: false,
       equipment: [
         'Scaffolding',
         'Catwalk',
         'Scaffolding Ladder',
-        'GI Pipe s40 6m',
+        'GI Pipe S40 6m',
         'Base Jack',
         'Swivel Clamp'
       ]
     },
 
     {
-      id: 8,
       title: 'NIDEC',
       location: 'Biñan, Laguna',
       image: 'images/projects/nidec.jpg',
-      additional: false,
       equipment: [
         'Scaffolding',
         'Catwalk',
@@ -442,27 +467,23 @@ document.addEventListener('DOMContentLoaded', function () {
     },
 
     {
-      id: 9,
       title: 'Lemery',
       location: 'Batangas',
       image: 'images/projects/lemery.jpg',
-      additional: false,
       equipment: [
-        'Scaffolding 1.7 s40',
+        'Scaffolding 1.7 S40',
         'Catwalk',
-        'GI Pipe 6m s40',
+        'GI Pipe 6m S40',
         'Swivel Clamp'
       ]
     },
 
     {
-      id: 10,
       title: 'Valenzuela City',
       location: 'Valenzuela City',
       image: 'images/projects/valenzuela.jpg',
-      additional: false,
       equipment: [
-        'Scaffolding 1.2 s40',
+        'Scaffolding 1.2 S40',
         'GI Pipe 1.5m',
         'GI Pipe 4m',
         'Catwalk'
@@ -470,24 +491,20 @@ document.addEventListener('DOMContentLoaded', function () {
     },
 
     {
-      id: 11,
       title: 'Angeles City',
       location: 'Pampanga',
       image: 'images/projects/angeles.jpg',
-      additional: false,
       equipment: [
-        'Shoring Jack 3.4 meters s40',
-        'GI Pipe 3 meters s20',
+        'Shoring Jack 3.4 meters S40',
+        'GI Pipe 3 meters S20',
         'Swivel Clamp'
       ]
     },
 
     {
-      id: 12,
       title: 'Boso Boso',
       location: 'Antipolo City',
       image: 'images/projects/bosoboso.jpg',
-      additional: false,
       equipment: [
         'Aluma Beam 1.5m',
         'Aluma Beam 2m',
@@ -497,11 +514,9 @@ document.addEventListener('DOMContentLoaded', function () {
     },
 
     {
-      id: 13,
       title: 'The Infinity',
       location: 'Angeles City, Pampanga',
       image: 'images/projects/infinity.jpg',
-      additional: false,
       equipment: [
         'Scaffolding',
         'U Head',
@@ -510,35 +525,29 @@ document.addEventListener('DOMContentLoaded', function () {
     },
 
     {
-      id: 14,
       title: 'Alviera',
       location: 'Porac, Pampanga',
       image: 'images/projects/alviera.jpg',
-      additional: false,
       equipment: [
-        'Shoring Jack 4 meters s40',
-        'GI Pipe 3 meters s40'
+        'Shoring Jack 4 meters S40',
+        'GI Pipe 3 meters S40'
       ]
     },
 
     {
-      id: 15,
       title: 'Capas',
       location: 'Tarlac',
       image: 'images/projects/capas.jpg',
-      additional: false,
       equipment: [
-        'Scaffolding 1.7 s40',
+        'Scaffolding 1.7 S40',
         'U Head'
       ]
     },
 
     {
-      id: 16,
       title: 'Mariveles',
       location: 'Bataan',
       image: 'images/projects/mariveles.jpg',
-      additional: false,
       equipment: [
         'Scaffolding 1.7',
         'Catwalk'
@@ -546,11 +555,9 @@ document.addEventListener('DOMContentLoaded', function () {
     },
 
     {
-      id: 17,
       title: 'Adamson University',
       location: 'Manila',
       image: 'images/projects/adamsonuniversity.jpg',
-      additional: false,
       equipment: [
         'Scaffolding',
         'Catwalk',
@@ -559,11 +566,9 @@ document.addEventListener('DOMContentLoaded', function () {
     },
 
     {
-      id: 18,
       title: 'Limay',
       location: 'Bataan',
       image: 'images/projects/limaybataan.jpg',
-      additional: false,
       equipment: [
         'Steel Planks 3 Meters',
         'Catwalk'
@@ -571,93 +576,77 @@ document.addEventListener('DOMContentLoaded', function () {
     },
 
     {
-      id: 19,
       title: 'Unilab',
       location: 'Biñan, Laguna',
       image: 'images/projects/laguna.jpg',
-      additional: false,
       equipment: [
-        'Scaffolding 1.2×1.7 s40',
+        'Scaffolding 1.2 × 1.7 S40',
         'U Head .60'
       ]
     },
 
     {
-      id: 20,
       title: 'Brgy. Pinagbuhatan',
       location: 'Pasig City',
       image: 'images/projects/pasig.jpg',
-      additional: false,
       equipment: [
-        'Scaffolding 1.2×1.7 s40',
+        'Scaffolding 1.2 × 1.7 S40',
         'Scaffolding Ladder',
         'Steel Planks 3 Meters'
       ]
     },
 
     {
-      id: 21,
       title: 'BYD',
       location: 'Mandaluyong',
       image: 'images/projects/bydmandaluyong.jpg',
-      additional: false,
       equipment: [
         'Scaffolding 1.7'
       ]
     },
 
     {
-      id: 22,
       title: 'DHvS',
       location: 'Pampanga',
       image: 'images/projects/dhvs.jpg',
-      additional: false,
       equipment: [
         'Shoring Jack 3.8m'
       ]
     },
 
     {
-      id: 23,
       title: 'San Fernando',
       location: 'Pampanga',
       image: 'images/projects/sfpampanga.jpg',
-      additional: false,
       equipment: [
         'Shoring Jack 3.4m'
       ]
     },
 
     {
-      id: 24,
       title: 'Wilcon',
       location: 'Baguio City',
       image: 'images/projects/wilconbaguio.jpg',
-      additional: false,
       equipment: [
-        'Scaffolding 1.7 s40'
+        'Scaffolding 1.7 S40'
       ]
     },
 
     {
-      id: 25,
       title: 'Manila',
       location: 'Manila',
       image: 'images/projects/manila.jpg',
-      additional: false,
       equipment: [
         'Catwalk'
       ]
     },
 
     {
-      id: 26,
       title: 'Muntinlupa City',
       location: 'Muntinlupa City',
       image: 'images/projects/muntinlupa.jpg',
-      additional: false,
       equipment: [
-        'Scaffolding 1.2 s40'
+        'Scaffolding 1.2 S40'
       ]
     }
 
@@ -665,44 +654,30 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
   /* =========================================================
-     PROJECT CARD RENDERING
+     PROJECT RENDERING
      ========================================================= */
 
   const projectGrid =
     document.getElementById('projectGrid');
 
-  /*
-   * Only run this section if we are actually on a page
-   * containing the project grid.
-   */
-  if (projectGrid) {
+  function renderProjects() {
 
-    /*
-     * Clear the grid first.
-     * This prevents duplicate cards if the script is
-     * accidentally initialized more than once.
-     */
+    if (!projectGrid) {
+      return;
+    }
+
     projectGrid.innerHTML = '';
 
-    projects.forEach(project => {
+    projects.forEach(function (project, index) {
 
       const card =
         document.createElement('article');
 
       card.className = 'project-card';
 
-      /*
-       * Keep the image as the card background because
-       * the existing CSS design is built around it.
-       */
-      card.style.backgroundImage =
-        `url("${project.image}")`;
-
-      card.style.cursor = 'pointer';
-
       card.setAttribute(
-        'data-project-id',
-        project.id
+        'data-project-index',
+        index
       );
 
       card.setAttribute(
@@ -715,74 +690,75 @@ document.addEventListener('DOMContentLoaded', function () {
         'button'
       );
 
-      card.setAttribute(
-        'aria-label',
-        `View details for ${project.title}`
-      );
+      card.style.backgroundImage =
+        `url("${project.image}")`;
 
+      const info =
+        document.createElement('div');
 
-      const locationText =
-        project.location +
-        (
-          project.additional
-            ? ' · Additional Order'
-            : ''
-        );
+      info.className =
+        'project-info';
 
+      const location =
+        document.createElement('span');
 
-      card.innerHTML = `
+      location.textContent =
+        project.location;
 
-        <div class="project-info">
+      const title =
+        document.createElement('h3');
 
-          <span class="project-location">
-            ${locationText}
-          </span>
+      title.textContent =
+        project.title;
 
-          <h3>
-            ${project.title}
-          </h3>
+      const view =
+        document.createElement('span');
 
-          <span class="view-details">
+      view.className =
+        'view-details';
 
-            View Details
-
-            <svg
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path d="M5 12h14M13 6l6 6-6 6"></path>
-            </svg>
-
-          </span>
-
-        </div>
-
+      view.innerHTML = `
+        View Project
+        <svg viewBox="0 0 24 24"
+             aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="M13 5l7 7-7 7"></path>
+        </svg>
       `;
 
+      info.appendChild(location);
+      info.appendChild(title);
+      info.appendChild(view);
 
-      /* Click */
-      card.addEventListener('click', function () {
-        openProjectLightbox(project);
-      });
-
-
-      /* Keyboard accessibility */
-      card.addEventListener('keydown', function (e) {
-
-        if (
-          e.key === 'Enter' ||
-          e.key === ' '
-        ) {
-          e.preventDefault();
-          openProjectLightbox(project);
-        }
-
-      });
-
+      card.appendChild(info);
 
       projectGrid.appendChild(card);
 
     });
+
+
+    /*
+     * IMPORTANT:
+     * Force the project grid visible.
+     * This prevents IntersectionObserver/mobile timing
+     * from leaving the project list at opacity: 0.
+     */
+
+    projectGrid.style.display = 'grid';
+    projectGrid.style.opacity = '1';
+    projectGrid.style.visibility = 'visible';
+    projectGrid.style.transform = 'none';
+
+
+    projectGrid
+      .querySelectorAll('.project-card')
+      .forEach(function (card) {
+
+        card.style.display = 'flex';
+        card.style.opacity = '1';
+        card.style.visibility = 'visible';
+
+      });
 
   }
 
@@ -791,7 +767,7 @@ document.addEventListener('DOMContentLoaded', function () {
      PROJECT LIGHTBOX
      ========================================================= */
 
-  const projectLightbox =
+  const lightbox =
     document.getElementById('projectLightbox');
 
   const lbImage =
@@ -803,49 +779,69 @@ document.addEventListener('DOMContentLoaded', function () {
   const lbLocation =
     document.getElementById('lbLocation');
 
-  const lbLabel =
-    document.getElementById('lbLabel');
-
   const lbEquipment =
     document.getElementById('lbEquipment');
+
+  const lbLabel =
+    document.getElementById('lbLabel');
 
   const lbClose =
     document.getElementById('lbClose');
 
 
-  function openProjectLightbox(project) {
+  function openProjectLightbox(index) {
 
-    if (!projectLightbox) {
+    if (
+      !lightbox ||
+      !lbImage ||
+      !lbTitle ||
+      !lbLocation ||
+      !lbEquipment
+    ) {
+      return;
+    }
+
+    const project =
+      projects[index];
+
+    if (!project) {
       return;
     }
 
 
-    /* Image */
-    if (lbImage) {
+    lbImage.src =
+      project.image;
 
-      lbImage.src = project.image;
-
-      lbImage.alt =
-        `${project.title} — ${project.location}`;
-
-    }
+    lbImage.alt =
+      project.title;
 
 
-    /* Title */
-    if (lbTitle) {
-      lbTitle.textContent =
-        project.title;
-    }
+    lbTitle.textContent =
+      project.title;
 
 
-    /* Location */
-    if (lbLocation) {
-      lbLocation.textContent =
-        project.location;
-    }
+    lbLocation.textContent =
+      project.location;
 
 
-    /* Label */
+    lbEquipment.innerHTML = '';
+
+
+    project.equipment.forEach(
+      function (item) {
+
+        const li =
+          document.createElement('li');
+
+        li.textContent =
+          item;
+
+        lbEquipment.appendChild(li);
+
+      }
+    );
+
+
     if (lbLabel) {
 
       if (project.additional) {
@@ -867,27 +863,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 
-    /* Equipment */
-    if (lbEquipment) {
-
-      lbEquipment.innerHTML = '';
-
-      project.equipment.forEach(item => {
-
-        const li =
-          document.createElement('li');
-
-        li.textContent = item;
-
-        lbEquipment.appendChild(li);
-
-      });
-
-    }
-
-
-    /* Open */
-    projectLightbox.classList.add('active');
+    lightbox.classList.add('active');
 
     document.body.style.overflow =
       'hidden';
@@ -897,29 +873,83 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function closeProjectLightbox() {
 
-    if (!projectLightbox) {
+    if (!lightbox) {
       return;
     }
 
-    projectLightbox.classList.remove('active');
+    lightbox.classList.remove('active');
 
     document.body.style.overflow =
       '';
 
-    /*
-     * Clear the image after closing.
-     * This prevents unnecessary image loading
-     * while the lightbox is closed.
-     */
     if (lbImage) {
       lbImage.src = '';
-      lbImage.alt = '';
     }
 
   }
 
 
-  /* Close button */
+  if (projectGrid) {
+
+    projectGrid.addEventListener(
+      'click',
+      function (e) {
+
+        const card =
+          e.target.closest('.project-card');
+
+        if (!card) {
+          return;
+        }
+
+        const index =
+          Number(
+            card.getAttribute(
+              'data-project-index'
+            )
+          );
+
+        openProjectLightbox(index);
+
+      }
+    );
+
+
+    projectGrid.addEventListener(
+      'keydown',
+      function (e) {
+
+        if (
+          e.key !== 'Enter' &&
+          e.key !== ' '
+        ) {
+          return;
+        }
+
+        const card =
+          e.target.closest('.project-card');
+
+        if (!card) {
+          return;
+        }
+
+        e.preventDefault();
+
+        const index =
+          Number(
+            card.getAttribute(
+              'data-project-index'
+            )
+          );
+
+        openProjectLightbox(index);
+
+      }
+    );
+
+  }
+
+
   if (lbClose) {
 
     lbClose.addEventListener(
@@ -930,15 +960,18 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
 
-  /* Close by clicking the dark backdrop */
-  if (projectLightbox) {
+  if (lightbox) {
 
-    projectLightbox.addEventListener(
+    lightbox.addEventListener(
       'click',
       function (e) {
 
-        if (e.target === projectLightbox) {
+        if (
+          e.target === lightbox
+        ) {
+
           closeProjectLightbox();
+
         }
 
       }
@@ -947,15 +980,14 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
 
-  /* Escape key */
   document.addEventListener(
     'keydown',
     function (e) {
 
       if (
         e.key === 'Escape' &&
-        projectLightbox &&
-        projectLightbox.classList.contains('active')
+        lightbox &&
+        lightbox.classList.contains('active')
       ) {
 
         closeProjectLightbox();
@@ -965,5 +997,180 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   );
 
+
+  /* =========================================================
+     RENDER PROJECTS FIRST
+     ========================================================= */
+
+  renderProjects();
+
+
+  /* =========================================================
+     SCROLL ANIMATIONS
+     
+     IMPORTANT:
+     .project-grid is intentionally NOT included here.
+     The old code set project-grid opacity to 0.
+     On mobile, this could leave the project list hidden.
+     ========================================================= */
+
+  const fadeElements =
+    document.querySelectorAll(
+      '.about, .gallery, .contact, .featured-cta, .visual-cta, .card-grid, .blog-grid'
+    );
+
+
+  if (
+    'IntersectionObserver' in window
+  ) {
+
+    const observer =
+      new IntersectionObserver(
+        function (entries) {
+
+          entries.forEach(
+            function (entry) {
+
+              if (
+                entry.isIntersecting
+              ) {
+
+                entry.target.style.opacity =
+                  '1';
+
+                entry.target.style.transform =
+                  'translateY(0)';
+
+                observer.unobserve(
+                  entry.target
+                );
+
+              }
+
+            }
+          );
+
+        },
+        {
+          threshold: 0.12,
+          rootMargin:
+            '0px 0px -40px 0px'
+        }
+      );
+
+
+    fadeElements.forEach(
+      function (el) {
+
+        el.style.opacity =
+          '0';
+
+        el.style.transform =
+          'translateY(32px)';
+
+        el.style.transition =
+          'opacity 0.7s ease, transform 0.7s ease';
+
+        observer.observe(el);
+
+      }
+    );
+
+  }
+
+
+  /* =========================================================
+     SMOOTH SCROLL
+     ========================================================= */
+
+  document
+    .querySelectorAll(
+      'a[href^="#"]'
+    )
+    .forEach(
+      function (anchor) {
+
+        anchor.addEventListener(
+          'click',
+          function (e) {
+
+            const targetId =
+              this.getAttribute(
+                'href'
+              );
+
+            if (
+              !targetId ||
+              targetId === '#'
+            ) {
+              return;
+            }
+
+            const targetEl =
+              document.querySelector(
+                targetId
+              );
+
+            if (targetEl) {
+
+              e.preventDefault();
+
+              const offset =
+                80;
+
+              const top =
+                targetEl.getBoundingClientRect().top +
+                window.pageYOffset -
+                offset;
+
+              window.scrollTo({
+                top: top,
+                behavior: 'smooth'
+              });
+
+            }
+
+          }
+        );
+
+      }
+    );
+
+
+  /* =========================================================
+     ACTIVE NAV LINK
+     ========================================================= */
+
+  const currentPage =
+    window.location.pathname
+      .split('/')
+      .pop() ||
+    'index.html';
+
+
+  document
+    .querySelectorAll(
+      '.nav-list a'
+    )
+    .forEach(
+      function (link) {
+
+        const href =
+          link.getAttribute(
+            'href'
+          );
+
+        if (
+          href === currentPage
+        ) {
+
+          link.classList.add(
+            'active'
+          );
+
+        }
+
+      }
+    );
 
 });
