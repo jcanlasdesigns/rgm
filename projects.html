@@ -1,81 +1,66 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  />
-
-  <title>
-    Projects | R.G. Manalo Scaffolding Rentals
-  </title>
+  <title>Projects | R.G. Manalo Scaffolding Rentals</title>
 
   <meta
     name="description"
     content="Completed scaffolding and construction equipment projects by R.G. Manalo Scaffolding Rentals across Pampanga, Batangas, Laguna, Pasig, and Bataan."
   />
 
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-
-  <link
-    rel="preconnect"
-    href="https://fonts.gstatic.com"
-    crossorigin
-  />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
   <link
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
-  <link
-    rel="stylesheet"
-    href="css/style.css"
-  />
-
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/style.css" />
 
   <!-- Project-specific styles -->
   <style>
 
-    /* ===== PROJECT CARD ===== */
+    /* =========================================================
+       PROJECT CARD
+    ========================================================= */
 
     .project-card {
       display: flex;
       flex-direction: column;
     }
 
-
     .project-card .project-info {
       padding: 24px 22px 22px;
-      background: linear-gradient(
-        transparent,
-        rgba(37, 38, 38, 0.92) 40%
-      );
+      background: #252626;
     }
 
-
     .project-card .project-info .project-location {
+      display: block;
+
       font-family: 'Barlow Condensed', sans-serif;
       font-weight: 600;
+
       font-size: 0.82rem;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.85);
-      margin-bottom: 4px;
-      display: block;
-    }
 
+      color: rgba(255, 255, 255, 0.85);
+
+      margin-bottom: 4px;
+    }
 
     .project-card .project-info h3 {
       font-size: 1.25rem;
       margin-bottom: 8px;
       line-height: 1.2;
     }
-
 
     .project-card .project-info .view-details {
       display: inline-flex;
@@ -84,8 +69,8 @@
 
       font-family: 'Barlow Condensed', sans-serif;
       font-weight: 600;
-      font-size: 0.82rem;
 
+      font-size: 0.82rem;
       text-transform: uppercase;
       letter-spacing: 1.2px;
 
@@ -93,27 +78,21 @@
       background: var(--brand-secondary);
 
       padding: 6px 12px;
-
       border-radius: 4px;
 
       margin-top: 6px;
 
       transition:
-        background 0.2s;
+        background 0.2s ease,
+        transform 0.2s ease;
     }
 
-
-    .project-card:hover
-    .project-info
-    .view-details {
+    .project-card:hover .project-info .view-details {
       background: var(--secondary-dark);
+      transform: translateY(-1px);
     }
 
-
-    .project-card
-    .project-info
-    .view-details svg {
-
+    .project-card .project-info .view-details svg {
       width: 14px;
       height: 14px;
 
@@ -121,23 +100,19 @@
       fill: none;
 
       stroke-width: 2.5;
-
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
 
-
     /* =========================================================
        PROJECT LIGHTBOX
-       ========================================================= */
+    ========================================================= */
 
     .project-lightbox {
-
       display: none;
 
       position: fixed;
-
       inset: 0;
 
       background: rgba(0, 0, 0, 0.92);
@@ -152,20 +127,16 @@
       overflow-y: auto;
     }
 
-
     .project-lightbox.active {
       display: flex;
     }
 
-
     .project-lightbox-inner {
-
       background: #fff;
 
       border-radius: 12px;
 
       max-width: 980px;
-
       width: 100%;
 
       max-height: 90vh;
@@ -173,45 +144,36 @@
       overflow: hidden;
 
       display: grid;
+      grid-template-columns: 1.1fr 1fr;
 
-      grid-template-columns:
-        1.1fr 1fr;
-
-      box-shadow:
-        0 24px 80px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
 
       position: relative;
 
-      animation:
-        lightboxIn 0.3s ease;
+      animation: lightboxIn 0.3s ease;
     }
 
-
     @keyframes lightboxIn {
-
       from {
         opacity: 0;
-        transform:
-          scale(0.96)
-          translateY(10px);
+        transform: scale(0.96) translateY(10px);
       }
 
       to {
         opacity: 1;
-        transform:
-          scale(1)
-          translateY(0);
+        transform: scale(1) translateY(0);
       }
-
     }
 
 
-    .project-lightbox-image {
+    /* =========================================================
+       LIGHTBOX IMAGE
+    ========================================================= */
 
+    .project-lightbox-image {
       background: #1a1b1b;
 
       display: flex;
-
       align-items: center;
       justify-content: center;
 
@@ -220,9 +182,7 @@
       overflow: hidden;
     }
 
-
     .project-lightbox-image img {
-
       width: 100%;
       height: 100%;
 
@@ -232,8 +192,11 @@
     }
 
 
-    .project-lightbox-content {
+    /* =========================================================
+       LIGHTBOX CONTENT
+    ========================================================= */
 
+    .project-lightbox-content {
       padding: 40px 36px;
 
       overflow-y: auto;
@@ -241,34 +204,24 @@
       max-height: 90vh;
 
       display: flex;
-
       flex-direction: column;
     }
 
-
     .project-lightbox-content .lb-label {
-
       display: inline-block;
 
-      font-family:
-        'Barlow Condensed',
-        sans-serif;
-
+      font-family: 'Barlow Condensed', sans-serif;
       font-weight: 700;
 
       font-size: 0.78rem;
-
       letter-spacing: 2.5px;
-
       text-transform: uppercase;
 
       color: #fff;
 
-      background:
-        var(--brand-secondary);
+      background: var(--brand-secondary);
 
       padding: 5px 14px;
-
       border-radius: 4px;
 
       margin-bottom: 16px;
@@ -276,133 +229,92 @@
       align-self: flex-start;
     }
 
-
-    .project-lightbox-content
-    .lb-label.additional {
-
-      background:
-        var(--brand-dark);
+    .project-lightbox-content .lb-label.additional {
+      background: var(--brand-dark);
     }
 
-
     .project-lightbox-content h2 {
-
-      font-family:
-        'Barlow Condensed',
-        sans-serif;
-
+      font-family: 'Barlow Condensed', sans-serif;
       font-weight: 800;
 
       font-size: 1.9rem;
-
       line-height: 1.1;
 
-      color:
-        var(--brand-dark);
+      color: var(--brand-dark);
 
       text-transform: uppercase;
-
       letter-spacing: 0.5px;
 
       margin-bottom: 6px;
     }
 
-
     .project-lightbox-content .lb-location {
-
-      font-family:
-        'Barlow Condensed',
-        sans-serif;
-
+      font-family: 'Barlow Condensed', sans-serif;
       font-weight: 600;
 
       font-size: 1rem;
 
-      color:
-        var(--text-muted);
+      color: var(--text-muted);
 
       text-transform: uppercase;
-
       letter-spacing: 1.5px;
 
       margin-bottom: 24px;
-
       padding-bottom: 24px;
 
-      border-bottom:
-        1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
 
 
+    /* =========================================================
+       EQUIPMENT LIST
+    ========================================================= */
+
     .project-lightbox-content h3 {
-
-      font-family:
-        'Barlow Condensed',
-        sans-serif;
-
+      font-family: 'Barlow Condensed', sans-serif;
       font-weight: 700;
 
       font-size: 0.95rem;
 
-      color:
-        var(--brand-dark);
+      color: var(--brand-dark);
 
       text-transform: uppercase;
-
       letter-spacing: 1.5px;
 
       margin-bottom: 12px;
     }
 
-
-    .project-lightbox-content
-    .lb-equipment {
-
+    .project-lightbox-content .lb-equipment {
       list-style: none;
 
       padding: 0;
-
       margin: 0 0 24px;
     }
 
-
-    .project-lightbox-content
-    .lb-equipment li {
-
+    .project-lightbox-content .lb-equipment li {
       display: flex;
-
       align-items: flex-start;
 
       gap: 10px;
 
       padding: 10px 0;
 
-      border-bottom:
-        1px dashed var(--border);
+      border-bottom: 1px dashed var(--border);
 
-      font-family:
-        'Barlow',
-        sans-serif;
+      font-family: 'Barlow', sans-serif;
 
       font-size: 0.98rem;
 
-      color:
-        var(--text-dark);
+      color: var(--text-dark);
 
       line-height: 1.4;
     }
 
-
-    .project-lightbox-content
-    .lb-equipment li:last-child {
-
+    .project-lightbox-content .lb-equipment li:last-child {
       border-bottom: none;
     }
 
-
-    .project-lightbox-content
-    .lb-equipment li::before {
-
+    .project-lightbox-content .lb-equipment li::before {
       content: '';
 
       flex-shrink: 0;
@@ -412,22 +324,23 @@
 
       border-radius: 50%;
 
-      background:
-        var(--brand-secondary);
+      background: var(--brand-secondary);
 
       margin-top: 8px;
     }
 
 
-    .project-lightbox-close {
+    /* =========================================================
+       LIGHTBOX CLOSE BUTTON
+    ========================================================= */
 
+    .project-lightbox-close {
       position: absolute;
 
       top: 14px;
       right: 16px;
 
-      background:
-        rgba(37, 38, 38, 0.85);
+      background: rgba(37, 38, 38, 0.85);
 
       color: #fff;
 
@@ -441,100 +354,87 @@
       border-radius: 50%;
 
       font-size: 1.6rem;
-
       line-height: 1;
 
       display: flex;
-
       align-items: center;
       justify-content: center;
 
       transition:
-        all 0.2s;
+        background 0.2s ease,
+        transform 0.2s ease;
 
       z-index: 5;
     }
 
-
     .project-lightbox-close:hover {
-
-      background:
-        var(--brand-secondary);
-
-      transform:
-        rotate(90deg);
+      background: var(--brand-secondary);
+      transform: rotate(90deg);
     }
 
 
-
     /* =========================================================
-       RESPONSIVE LIGHTBOX
-       ========================================================= */
+       TABLET
+    ========================================================= */
 
     @media (max-width: 900px) {
 
       .project-lightbox-inner {
-
         grid-template-columns: 1fr;
-
         max-height: 92vh;
       }
 
-
       .project-lightbox-image {
-
         min-height: 220px;
-
         max-height: 280px;
       }
 
-
       .project-lightbox-content {
-
         padding: 28px 24px;
-
         max-height: none;
       }
-
 
       .project-lightbox-content h2 {
         font-size: 1.5rem;
       }
-
     }
 
+
+    /* =========================================================
+       MOBILE
+    ========================================================= */
 
     @media (max-width: 480px) {
 
       .project-lightbox {
-
         padding: 12px;
       }
 
-
       .project-lightbox-content {
-
         padding: 22px 18px;
       }
 
-
       .project-lightbox-content h2 {
-
         font-size: 1.3rem;
       }
 
-
       .project-lightbox-image {
-
         min-height: 180px;
-
         max-height: 220px;
       }
 
+      .project-lightbox-close {
+        width: 36px;
+        height: 36px;
+
+        top: 10px;
+        right: 10px;
+
+        font-size: 1.4rem;
+      }
     }
 
   </style>
-
 </head>
 
 
@@ -542,8 +442,8 @@
 
 
   <!-- =========================================================
-       FACEBOOK BUTTON
-       ========================================================= -->
+       FACEBOOK FLOATING BUTTON
+  ========================================================= -->
 
   <a
     href="https://www.facebook.com/"
@@ -552,34 +452,23 @@
     class="sticky-facebook"
     aria-label="Visit our Facebook page"
   >
-
-    <svg viewBox="0 0 24 24">
-
+    <svg viewBox="0 0 24 24" aria-hidden="true">
       <path
         d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
       />
-
     </svg>
-
   </a>
-
 
 
   <!-- =========================================================
        HEADER
-       ========================================================= -->
+  ========================================================= -->
 
-  <header
-    class="site-header"
-    id="siteHeader"
-  >
+  <header class="site-header" id="siteHeader">
 
     <div class="container header-inner">
 
-      <a
-        href="index.html"
-        class="logo"
-      >
+      <a href="index.html" class="logo">
 
         <img
           src="images/logo.png"
@@ -593,15 +482,9 @@
       </a>
 
 
-      <nav
-        class="nav"
-        id="mainNav"
-      >
+      <nav class="nav" id="mainNav">
 
-        <ul
-          class="nav-list"
-          id="navList"
-        >
+        <ul class="nav-list" id="navList">
 
           <li>
             <a href="index.html">
@@ -657,11 +540,9 @@
           aria-controls="navList"
           aria-expanded="false"
         >
-
           <span></span>
           <span></span>
           <span></span>
-
         </button>
 
       </nav>
@@ -671,25 +552,22 @@
   </header>
 
 
-
   <!-- =========================================================
        PAGE HEADER
-       ========================================================= -->
+  ========================================================= -->
 
   <section class="page-header">
 
     <div class="container">
 
       <div class="breadcrumb">
-
         <a href="index.html">
           Home
         </a>
 
-        /
+        <span> / </span>
 
         Projects
-
       </div>
 
 
@@ -699,8 +577,7 @@
 
 
       <p>
-        A selection of construction and scaffolding projects
-        we have supplied equipment for across Luzon.
+        A selection of construction and scaffolding projects we have supplied equipment for across Luzon.
       </p>
 
     </div>
@@ -708,10 +585,9 @@
   </section>
 
 
-
   <!-- =========================================================
-       PROJECTS
-       ========================================================= -->
+       PROJECTS SECTION
+  ========================================================= -->
 
   <section>
 
@@ -725,16 +601,15 @@
 
 
         <p class="section-sub">
-          Click any project to see the location and the
-          equipment we provided for that site.
+          Click any project to see the location and the equipment we provided for that site.
         </p>
 
       </div>
 
 
       <!--
-        Project cards are generated by main.js.
-        Do not add project cards manually here.
+        Project cards are generated dynamically
+        by js/main.js
       -->
 
       <div
@@ -747,10 +622,9 @@
   </section>
 
 
-
   <!-- =========================================================
        CTA
-       ========================================================= -->
+  ========================================================= -->
 
   <section class="featured-cta">
 
@@ -762,8 +636,7 @@
 
 
       <p>
-        Let us know your requirements and we'll help equip
-        your next build.
+        Let us know your requirements and we'll help equip your next build.
       </p>
 
 
@@ -779,14 +652,16 @@
   </section>
 
 
-
   <!-- =========================================================
        FOOTER
-       ========================================================= -->
+  ========================================================= -->
 
   <footer class="site-footer">
 
     <div class="container footer-grid">
+
+
+      <!-- COMPANY -->
 
       <div>
 
@@ -811,19 +686,20 @@
 
 
         <p>
-          Affordable, safety-tested scaffolding and construction
-          equipment rentals in Pampanga and long-distance project
-          sites. Trusted since 1995.
+          Affordable, safety-tested scaffolding and construction equipment rentals in Pampanga and long-distance project sites. Trusted since 1995.
         </p>
 
       </div>
 
+
+      <!-- QUICK LINKS -->
 
       <div>
 
         <h4>
           Quick Links
         </h4>
+
 
         <ul>
 
@@ -868,11 +744,14 @@
       </div>
 
 
+      <!-- SERVICES -->
+
       <div>
 
         <h4>
           Services
         </h4>
+
 
         <ul>
 
@@ -899,15 +778,19 @@
       </div>
 
 
+      <!-- CONTACT -->
+
       <div>
 
         <h4>
           Contact
         </h4>
 
+
         <p>
           136 Brgy. Balubad, Porac, Pampanga
         </p>
+
 
         <p>
           +63 917 204 5971<br />
@@ -918,6 +801,8 @@
 
     </div>
 
+
+    <!-- FOOTER BOTTOM -->
 
     <div class="footer-bottom">
 
@@ -932,10 +817,9 @@
   </footer>
 
 
-
   <!-- =========================================================
        DESIGN CREDIT
-       ========================================================= -->
+  ========================================================= -->
 
   <div class="design-credit">
 
@@ -945,10 +829,12 @@
         Design by
       </span>
 
+
       <img
         src="images/jc-logo.png"
         alt="JC Tech Services logo"
       />
+
 
       <span>
         <a href="#" target="_blank">
@@ -961,10 +847,9 @@
   </div>
 
 
-
   <!-- =========================================================
        PROJECT LIGHTBOX
-       ========================================================= -->
+  ========================================================= -->
 
   <div
     class="project-lightbox"
@@ -976,15 +861,19 @@
 
     <div class="project-lightbox-inner">
 
+
+      <!-- CLOSE -->
+
       <button
         class="project-lightbox-close"
         id="lbClose"
         aria-label="Close"
-        type="button"
       >
         &times;
       </button>
 
+
+      <!-- IMAGE -->
 
       <div class="project-lightbox-image">
 
@@ -996,6 +885,8 @@
 
       </div>
 
+
+      <!-- CONTENT -->
 
       <div class="project-lightbox-content">
 
@@ -1012,7 +903,10 @@
         </h2>
 
 
-        <p class="lb-location" id="lbLocation">
+        <p
+          class="lb-location"
+          id="lbLocation"
+        >
           Location
         </p>
 
@@ -1034,15 +928,14 @@
   </div>
 
 
-
-  <!--
-    IMPORTANT:
-    There is now only ONE JavaScript file loaded here.
-    Project functionality is handled inside main.js.
-  -->
+  <!-- =========================================================
+       MAIN JAVASCRIPT
+       All project data + project rendering +
+       lightbox functionality are handled here.
+  ========================================================= -->
 
   <script src="js/main.js"></script>
 
 </body>
-
 </html>
+```
