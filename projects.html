@@ -1,26 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projects | R.G. Manalo Scaffolding Rentals</title>
-  <meta name="description" content="Completed scaffolding and construction equipment projects by R.G. Manalo Scaffolding Rentals across Pampanga, Batangas, Laguna, Pasig, and Bataan." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
 
-  <!-- Project-specific styles (lightbox + equipment list) -->
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>
+    Projects | R.G. Manalo Scaffolding Rentals
+  </title>
+
+  <meta
+    name="description"
+    content="Completed scaffolding and construction equipment projects by R.G. Manalo Scaffolding Rentals across Pampanga, Batangas, Laguna, Pasig, and Bataan."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link
+    rel="stylesheet"
+    href="css/style.css"
+  />
+
+
+  <!-- Project-specific styles -->
   <style>
-    /* ===== PROJECT CARD: extra info ===== */
+
+    /* ===== PROJECT CARD ===== */
+
     .project-card {
       display: flex;
       flex-direction: column;
     }
+
+
     .project-card .project-info {
       padding: 24px 22px 22px;
-      background: linear-gradient(transparent, rgba(37, 38, 38, 0.92) 40%);
+      background: linear-gradient(
+        transparent,
+        rgba(37, 38, 38, 0.92) 40%
+      );
     }
+
+
     .project-card .project-info .project-location {
       font-family: 'Barlow Condensed', sans-serif;
       font-weight: 600;
@@ -31,782 +68,981 @@
       margin-bottom: 4px;
       display: block;
     }
+
+
     .project-card .project-info h3 {
       font-size: 1.25rem;
       margin-bottom: 8px;
       line-height: 1.2;
     }
+
+
     .project-card .project-info .view-details {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+
       font-family: 'Barlow Condensed', sans-serif;
       font-weight: 600;
       font-size: 0.82rem;
+
       text-transform: uppercase;
       letter-spacing: 1.2px;
+
       color: #fff;
       background: var(--brand-secondary);
+
       padding: 6px 12px;
+
       border-radius: 4px;
+
       margin-top: 6px;
-      transition: background 0.2s;
+
+      transition:
+        background 0.2s;
     }
-    .project-card:hover .project-info .view-details {
+
+
+    .project-card:hover
+    .project-info
+    .view-details {
       background: var(--secondary-dark);
     }
-    .project-card .project-info .view-details svg {
+
+
+    .project-card
+    .project-info
+    .view-details svg {
+
       width: 14px;
       height: 14px;
+
       stroke: #fff;
       fill: none;
+
       stroke-width: 2.5;
+
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
-    /* ===== PROJECT LIGHTBOX ===== */
+
+
+    /* =========================================================
+       PROJECT LIGHTBOX
+       ========================================================= */
+
     .project-lightbox {
+
       display: none;
+
       position: fixed;
+
       inset: 0;
+
       background: rgba(0, 0, 0, 0.92);
+
       z-index: 3500;
+
       align-items: center;
       justify-content: center;
+
       padding: 30px;
+
       overflow-y: auto;
     }
+
+
     .project-lightbox.active {
       display: flex;
     }
+
+
     .project-lightbox-inner {
+
       background: #fff;
+
       border-radius: 12px;
+
       max-width: 980px;
+
       width: 100%;
+
       max-height: 90vh;
+
       overflow: hidden;
+
       display: grid;
-      grid-template-columns: 1.1fr 1fr;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+
+      grid-template-columns:
+        1.1fr 1fr;
+
+      box-shadow:
+        0 24px 80px rgba(0, 0, 0, 0.5);
+
       position: relative;
-      animation: lightboxIn 0.3s ease;
+
+      animation:
+        lightboxIn 0.3s ease;
     }
+
+
     @keyframes lightboxIn {
-      from { opacity: 0; transform: scale(0.96) translateY(10px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+
+      from {
+        opacity: 0;
+        transform:
+          scale(0.96)
+          translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform:
+          scale(1)
+          translateY(0);
+      }
+
     }
+
+
     .project-lightbox-image {
+
       background: #1a1b1b;
+
       display: flex;
+
       align-items: center;
       justify-content: center;
+
       min-height: 320px;
+
       overflow: hidden;
     }
+
+
     .project-lightbox-image img {
+
       width: 100%;
       height: 100%;
+
       object-fit: cover;
+
       display: block;
     }
+
+
     .project-lightbox-content {
+
       padding: 40px 36px;
+
       overflow-y: auto;
+
       max-height: 90vh;
+
       display: flex;
+
       flex-direction: column;
     }
+
+
     .project-lightbox-content .lb-label {
+
       display: inline-block;
-      font-family: 'Barlow Condensed', sans-serif;
+
+      font-family:
+        'Barlow Condensed',
+        sans-serif;
+
       font-weight: 700;
+
       font-size: 0.78rem;
+
       letter-spacing: 2.5px;
+
       text-transform: uppercase;
+
       color: #fff;
-      background: var(--brand-secondary);
+
+      background:
+        var(--brand-secondary);
+
       padding: 5px 14px;
+
       border-radius: 4px;
+
       margin-bottom: 16px;
+
       align-self: flex-start;
     }
-    .project-lightbox-content .lb-label.additional {
-      background: var(--brand-dark);
+
+
+    .project-lightbox-content
+    .lb-label.additional {
+
+      background:
+        var(--brand-dark);
     }
+
+
     .project-lightbox-content h2 {
-      font-family: 'Barlow Condensed', sans-serif;
+
+      font-family:
+        'Barlow Condensed',
+        sans-serif;
+
       font-weight: 800;
+
       font-size: 1.9rem;
+
       line-height: 1.1;
-      color: var(--brand-dark);
+
+      color:
+        var(--brand-dark);
+
       text-transform: uppercase;
+
       letter-spacing: 0.5px;
+
       margin-bottom: 6px;
     }
+
+
     .project-lightbox-content .lb-location {
-      font-family: 'Barlow Condensed', sans-serif;
+
+      font-family:
+        'Barlow Condensed',
+        sans-serif;
+
       font-weight: 600;
+
       font-size: 1rem;
-      color: var(--text-muted);
+
+      color:
+        var(--text-muted);
+
       text-transform: uppercase;
+
       letter-spacing: 1.5px;
+
       margin-bottom: 24px;
+
       padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
+
+      border-bottom:
+        1px solid var(--border);
     }
+
+
     .project-lightbox-content h3 {
-      font-family: 'Barlow Condensed', sans-serif;
+
+      font-family:
+        'Barlow Condensed',
+        sans-serif;
+
       font-weight: 700;
+
       font-size: 0.95rem;
-      color: var(--brand-dark);
+
+      color:
+        var(--brand-dark);
+
       text-transform: uppercase;
+
       letter-spacing: 1.5px;
+
       margin-bottom: 12px;
     }
-    .project-lightbox-content .lb-equipment {
+
+
+    .project-lightbox-content
+    .lb-equipment {
+
       list-style: none;
+
       padding: 0;
+
       margin: 0 0 24px;
     }
-    .project-lightbox-content .lb-equipment li {
+
+
+    .project-lightbox-content
+    .lb-equipment li {
+
       display: flex;
+
       align-items: flex-start;
+
       gap: 10px;
+
       padding: 10px 0;
-      border-bottom: 1px dashed var(--border);
-      font-family: 'Barlow', sans-serif;
+
+      border-bottom:
+        1px dashed var(--border);
+
+      font-family:
+        'Barlow',
+        sans-serif;
+
       font-size: 0.98rem;
-      color: var(--text-dark);
+
+      color:
+        var(--text-dark);
+
       line-height: 1.4;
     }
-    .project-lightbox-content .lb-equipment li:last-child {
+
+
+    .project-lightbox-content
+    .lb-equipment li:last-child {
+
       border-bottom: none;
     }
-    .project-lightbox-content .lb-equipment li::before {
+
+
+    .project-lightbox-content
+    .lb-equipment li::before {
+
       content: '';
+
       flex-shrink: 0;
+
       width: 6px;
       height: 6px;
+
       border-radius: 50%;
-      background: var(--brand-secondary);
+
+      background:
+        var(--brand-secondary);
+
       margin-top: 8px;
     }
+
+
     .project-lightbox-close {
+
       position: absolute;
+
       top: 14px;
       right: 16px;
-      background: rgba(37, 38, 38, 0.85);
+
+      background:
+        rgba(37, 38, 38, 0.85);
+
       color: #fff;
+
       border: none;
+
       cursor: pointer;
+
       width: 40px;
       height: 40px;
+
       border-radius: 50%;
+
       font-size: 1.6rem;
+
       line-height: 1;
+
       display: flex;
+
       align-items: center;
       justify-content: center;
-      transition: all 0.2s;
+
+      transition:
+        all 0.2s;
+
       z-index: 5;
     }
+
+
     .project-lightbox-close:hover {
-      background: var(--brand-secondary);
-      transform: rotate(90deg);
+
+      background:
+        var(--brand-secondary);
+
+      transform:
+        rotate(90deg);
     }
 
-    /* Responsive lightbox */
+
+
+    /* =========================================================
+       RESPONSIVE LIGHTBOX
+       ========================================================= */
+
     @media (max-width: 900px) {
+
       .project-lightbox-inner {
+
         grid-template-columns: 1fr;
+
         max-height: 92vh;
       }
+
+
       .project-lightbox-image {
+
         min-height: 220px;
+
         max-height: 280px;
       }
+
+
       .project-lightbox-content {
+
         padding: 28px 24px;
+
         max-height: none;
       }
-      .project-lightbox-content h2 { font-size: 1.5rem; }
+
+
+      .project-lightbox-content h2 {
+        font-size: 1.5rem;
+      }
+
     }
+
+
     @media (max-width: 480px) {
-      .project-lightbox { padding: 12px; }
-      .project-lightbox-content { padding: 22px 18px; }
-      .project-lightbox-content h2 { font-size: 1.3rem; }
-      .project-lightbox-image { min-height: 180px; max-height: 220px; }
+
+      .project-lightbox {
+
+        padding: 12px;
+      }
+
+
+      .project-lightbox-content {
+
+        padding: 22px 18px;
+      }
+
+
+      .project-lightbox-content h2 {
+
+        font-size: 1.3rem;
+      }
+
+
+      .project-lightbox-image {
+
+        min-height: 180px;
+
+        max-height: 220px;
+      }
+
     }
+
   </style>
+
 </head>
+
+
 <body>
 
-  <a href="https://www.facebook.com/" target="_blank" rel="noopener" class="sticky-facebook" aria-label="Visit our Facebook page">
-    <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+
+  <!-- =========================================================
+       FACEBOOK BUTTON
+       ========================================================= -->
+
+  <a
+    href="https://www.facebook.com/"
+    target="_blank"
+    rel="noopener"
+    class="sticky-facebook"
+    aria-label="Visit our Facebook page"
+  >
+
+    <svg viewBox="0 0 24 24">
+
+      <path
+        d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+      />
+
+    </svg>
+
   </a>
 
-  <header class="site-header" id="siteHeader">
+
+
+  <!-- =========================================================
+       HEADER
+       ========================================================= -->
+
+  <header
+    class="site-header"
+    id="siteHeader"
+  >
+
     <div class="container header-inner">
-      <a href="index.html" class="logo">
-        <img src="images/logo.png" alt="R.G. Manalo Scaffolding Rentals logo" />
-        <span class="logo-text">R.G. Manalo Scaffolding Rentals</span>
+
+      <a
+        href="index.html"
+        class="logo"
+      >
+
+        <img
+          src="images/logo.png"
+          alt="R.G. Manalo Scaffolding Rentals logo"
+        />
+
+        <span class="logo-text">
+          R.G. Manalo Scaffolding Rentals
+        </span>
+
       </a>
-      <nav class="nav" id="mainNav">
-        <ul class="nav-list" id="navList">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="equipment.html">Equipment</a></li>
-          <li><a href="projects.html">Projects</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="blog.html">Blog</a></li>
-          <li><a href="contact.html">Contact</a></li>
+
+
+      <nav
+        class="nav"
+        id="mainNav"
+      >
+
+        <ul
+          class="nav-list"
+          id="navList"
+        >
+
+          <li>
+            <a href="index.html">
+              Home
+            </a>
+          </li>
+
+          <li>
+            <a href="equipment.html">
+              Equipment
+            </a>
+          </li>
+
+          <li>
+            <a href="projects.html">
+              Projects
+            </a>
+          </li>
+
+          <li>
+            <a href="about.html">
+              About Us
+            </a>
+          </li>
+
+          <li>
+            <a href="blog.html">
+              Blog
+            </a>
+          </li>
+
+          <li>
+            <a href="contact.html">
+              Contact
+            </a>
+          </li>
+
         </ul>
-        <a href="contact.html" class="btn btn-primary btn-cta-nav">Request a Quote</a>
-        <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-controls="navList" aria-expanded="false">
-          <span></span><span></span><span></span>
+
+
+        <a
+          href="contact.html"
+          class="btn btn-primary btn-cta-nav"
+        >
+          Request a Quote
+        </a>
+
+
+        <button
+          class="hamburger"
+          id="hamburger"
+          aria-label="Toggle navigation"
+          aria-controls="navList"
+          aria-expanded="false"
+        >
+
+          <span></span>
+          <span></span>
+          <span></span>
+
         </button>
+
       </nav>
+
     </div>
+
   </header>
 
+
+
+  <!-- =========================================================
+       PAGE HEADER
+       ========================================================= -->
+
   <section class="page-header">
+
     <div class="container">
-      <div class="breadcrumb"><a href="index.html">Home</a> / Projects</div>
-      <h1>Our Projects</h1>
-      <p>A selection of construction and scaffolding projects we have supplied equipment for across Luzon.</p>
+
+      <div class="breadcrumb">
+
+        <a href="index.html">
+          Home
+        </a>
+
+        /
+
+        Projects
+
+      </div>
+
+
+      <h1>
+        Our Projects
+      </h1>
+
+
+      <p>
+        A selection of construction and scaffolding projects
+        we have supplied equipment for across Luzon.
+      </p>
+
     </div>
+
   </section>
+
+
+
+  <!-- =========================================================
+       PROJECTS
+       ========================================================= -->
 
   <section>
+
     <div class="container">
+
       <div class="text-center">
-        <h2 class="section-title">Recent Work</h2>
-        <p class="section-sub">Click any project to see the location and the equipment we provided for that site.</p>
+
+        <h2 class="section-title">
+          Recent Work
+        </h2>
+
+
+        <p class="section-sub">
+          Click any project to see the location and the
+          equipment we provided for that site.
+        </p>
+
       </div>
-      <div class="project-grid" id="projectGrid"></div>
+
+
+      <!--
+        Project cards are generated by main.js.
+        Do not add project cards manually here.
+      -->
+
+      <div
+        class="project-grid"
+        id="projectGrid"
+      ></div>
+
     </div>
+
   </section>
+
+
+
+  <!-- =========================================================
+       CTA
+       ========================================================= -->
 
   <section class="featured-cta">
+
     <div class="container">
-      <h2>Have a Project in Mind?</h2>
-      <p>Let us know your requirements and we'll help equip your next build.</p>
-      <a href="contact.html" class="btn btn-primary btn-large">Contact Us</a>
+
+      <h2>
+        Have a Project in Mind?
+      </h2>
+
+
+      <p>
+        Let us know your requirements and we'll help equip
+        your next build.
+      </p>
+
+
+      <a
+        href="contact.html"
+        class="btn btn-primary btn-large"
+      >
+        Contact Us
+      </a>
+
     </div>
+
   </section>
 
+
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+
   <footer class="site-footer">
+
     <div class="container footer-grid">
+
       <div>
+
         <div class="footer-logo">
-          <img src="images/logo.png" alt="R.G. Manalo Scaffolding Rentals logo" />
-          <span style="font-weight:700;color:#fff;font-family:'Barlow Condensed',sans-serif;">R.G. Manalo Scaffolding Rental</span>
+
+          <img
+            src="images/logo.png"
+            alt="R.G. Manalo Scaffolding Rentals logo"
+          />
+
+          <span
+            style="
+              font-weight:700;
+              color:#fff;
+              font-family:'Barlow Condensed',sans-serif;
+            "
+          >
+            R.G. Manalo Scaffolding Rental
+          </span>
+
         </div>
-        <p>Affordable, safety-tested scaffolding and construction equipment rentals in Pampanga and long-distance project sites. Trusted since 1995.</p>
+
+
+        <p>
+          Affordable, safety-tested scaffolding and construction
+          equipment rentals in Pampanga and long-distance project
+          sites. Trusted since 1995.
+        </p>
+
       </div>
+
+
       <div>
-        <h4>Quick Links</h4>
+
+        <h4>
+          Quick Links
+        </h4>
+
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="equipment.html">Equipment</a></li>
-          <li><a href="projects.html">Projects</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="blog.html">Blog</a></li>
-          <li><a href="contact.html">Contact</a></li>
+
+          <li>
+            <a href="index.html">
+              Home
+            </a>
+          </li>
+
+          <li>
+            <a href="equipment.html">
+              Equipment
+            </a>
+          </li>
+
+          <li>
+            <a href="projects.html">
+              Projects
+            </a>
+          </li>
+
+          <li>
+            <a href="about.html">
+              About Us
+            </a>
+          </li>
+
+          <li>
+            <a href="blog.html">
+              Blog
+            </a>
+          </li>
+
+          <li>
+            <a href="contact.html">
+              Contact
+            </a>
+          </li>
+
         </ul>
+
       </div>
+
+
       <div>
-        <h4>Services</h4>
+
+        <h4>
+          Services
+        </h4>
+
         <ul>
-          <li><a href="equipment.html">Scaffolding Rental</a></li>
-          <li><a href="equipment.html">Construction Equipment</a></li>
-          <li><a href="contact.html">Delivery &amp; Pickup</a></li>
+
+          <li>
+            <a href="equipment.html">
+              Scaffolding Rental
+            </a>
+          </li>
+
+          <li>
+            <a href="equipment.html">
+              Construction Equipment
+            </a>
+          </li>
+
+          <li>
+            <a href="contact.html">
+              Delivery &amp; Pickup
+            </a>
+          </li>
+
         </ul>
+
       </div>
+
+
       <div>
-        <h4>Contact</h4>
-        <p>136 Brgy. Balubad, Porac, Pampanga</p>
-        <p>+63 917 204 5971<br />+63 918 901 3173</p>
+
+        <h4>
+          Contact
+        </h4>
+
+        <p>
+          136 Brgy. Balubad, Porac, Pampanga
+        </p>
+
+        <p>
+          +63 917 204 5971<br />
+          +63 918 901 3173
+        </p>
+
       </div>
+
     </div>
+
+
     <div class="footer-bottom">
-      <p>&copy; 2026 R.G. Manalo Scaffolding Rentals. All Rights Reserved. Serving Pampanga since 1995.</p>
+
+      <p>
+        &copy; 2026 R.G. Manalo Scaffolding Rentals.
+        All Rights Reserved.
+        Serving Pampanga since 1995.
+      </p>
+
     </div>
+
   </footer>
 
+
+
+  <!-- =========================================================
+       DESIGN CREDIT
+       ========================================================= -->
+
   <div class="design-credit">
+
     <div class="container credit-content">
-      <span>Design by</span>
-      <img src="images/jc-logo.png" alt="JC Tech Services logo" />
-      <span><a href="#" target="_blank">JC Tech Services</a></span>
+
+      <span>
+        Design by
+      </span>
+
+      <img
+        src="images/jc-logo.png"
+        alt="JC Tech Services logo"
+      />
+
+      <span>
+        <a href="#" target="_blank">
+          JC Tech Services
+        </a>
+      </span>
+
     </div>
+
   </div>
 
-  <!-- ===== PROJECT LIGHTBOX ===== -->
-  <div class="project-lightbox" id="projectLightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+
+
+  <!-- =========================================================
+       PROJECT LIGHTBOX
+       ========================================================= -->
+
+  <div
+    class="project-lightbox"
+    id="projectLightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lbTitle"
+  >
+
     <div class="project-lightbox-inner">
-      <button class="project-lightbox-close" id="lbClose" aria-label="Close">&times;</button>
+
+      <button
+        class="project-lightbox-close"
+        id="lbClose"
+        aria-label="Close"
+        type="button"
+      >
+        &times;
+      </button>
+
+
       <div class="project-lightbox-image">
-        <img src="" alt="" id="lbImage" />
+
+        <img
+          src=""
+          alt=""
+          id="lbImage"
+        />
+
       </div>
+
+
       <div class="project-lightbox-content">
-        <span class="lb-label" id="lbLabel">Project</span>
-        <h2 id="lbTitle">Project Title</h2>
-        <p class="lb-location" id="lbLocation">Location</p>
-        <h3>Equipment Provided</h3>
-        <ul class="lb-equipment" id="lbEquipment"></ul>
+
+        <span
+          class="lb-label"
+          id="lbLabel"
+        >
+          Project
+        </span>
+
+
+        <h2 id="lbTitle">
+          Project Title
+        </h2>
+
+
+        <p class="lb-location" id="lbLocation">
+          Location
+        </p>
+
+
+        <h3>
+          Equipment Provided
+        </h3>
+
+
+        <ul
+          class="lb-equipment"
+          id="lbEquipment"
+        ></ul>
+
       </div>
+
     </div>
+
   </div>
+
+
+
+  <!--
+    IMPORTANT:
+    There is now only ONE JavaScript file loaded here.
+    Project functionality is handled inside main.js.
+  -->
 
   <script src="js/main.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
 
-      // ===== PROJECT DATA =====
-      // Sorted by number of equipment items (most to least).
-      const projects = [
-        // 10 items
-        {
-          id: 1,
-          title: 'Lipa City',
-          location: 'Batangas',
-          image: 'images/projects/lipa.jpg',
-          additional: true,
-          equipment: [
-            'Scaffolding 1.2×1.7 s40',
-            'Scaffolding 1.2×1.2 s40',
-            'Base Jack .60',
-            'U Head .60',
-            'Catwalk',
-            'GI Pipe 2 meters s40',
-            'GI Pipe 2.5 meters s40',
-            'GI Pipe 3 meters s40',
-            'GI Pipe 5 meters s40',
-            'Swivel Clamp'
-          ]
-        },
-        // 7 items
-        {
-          id: 2,
-          title: 'MC Donald Laoag City',
-          location: 'Laoag City, Ilocos Norte',
-          image: 'images/projects/mcdonaldlaoag.jpg',
-          additional: false,
-          equipment: [
-            'Scaffolding 1.7',
-            'Scaffolding 1.2',
-            'Scaffolding .90',
-            'Shoring Jack 3.8m',
-            'U Head .60',
-            'Base Jack .60'
-          ]
-        },
-        // 7 items
-        {
-          id: 3,
-          title: 'UERM Medical City',
-          location: 'Quezon City',
-          image: 'images/projects/uerm.jpg',
-          additional: false,
-          equipment: [
-            'GI Pipe 1m s40',
-            'GI Pipe 2m s40',
-            'GI Pipe 3m s40',
-            'GI Pipe 6m s40',
-            'Catwalk',
-            'Base Jack',
-            'Fixed Clamp'
-          ]
-        },
-        // 6 items
-        {
-          id: 4,
-          title: 'The Residences',
-          location: 'Angeles City, Pampanga',
-          image: 'images/projects/theresidences.jpg',
-          additional: false,
-          equipment: [
-            'Aluma Beam 1.5m',
-            'Aluma Beam 2m',
-            'Scaffolding 1.7',
-            'Shoring Jack',
-            'U Head',
-            'Base Jack'
-          ]
-        },
-        // 7 items
-        {
-          id: 5,
-          title: 'Morong',
-          location: 'Bataan',
-          image: 'images/projects/morong.jpg',
-          additional: false,
-          equipment: [
-            'Scaffolding 1.2 s40',
-            'Shoring Jack 3.8m',
-            'Base Jack',
-            'U Head',
-            'GI Pipe 6m',
-            'Swivel Clamp',
-            'Fixed Clamp'
-          ]
-        },
-        // 6 items
-        {
-          id: 6,
-          title: 'Philippine Arena',
-          location: 'Bulacan',
-          image: 'images/projects/pharena.jpg',
-          additional: false,
-          equipment: [
-            'Scaffolding 1.7',
-            'U Head',
-            'Base Jack',
-            'GI Pipe 2m',
-            'GI Pipe 3m',
-            'GI Pipe 4m'
-          ]
-        },
-        // 6 items
-        {
-          id: 7,
-          title: 'Advance Energy Solution',
-          location: 'Sta. Rosa, Laguna',
-          image: 'images/projects/advanceenergy.jpg',
-          additional: false,
-          equipment: [
-            'Scaffolding',
-            'Catwalk',
-            'Scaffolding Ladder',
-            'GI Pipe s40 6m',
-            'Base Jack',
-            'Swivel Clamp'
-          ]
-        },
-        // 5 items
-        {
-          id: 8,
-          title: 'NIDEC',
-          location: 'Biñan, Laguna',
-          image: 'images/projects/nidec.jpg',
-          additional: false,
-          equipment: [
-            'Scaffolding',
-            'Catwalk',
-            'Base Jack',
-            'GI Pipe 6m',
-            'Swivel Clamp'
-          ]
-        },
-        // 4 items
-        {
-          id: 9,
-          title: 'Lemery',
-          location: 'Batangas',
-          image: 'images/projects/lemery.jpg',
-          additional: false,
-          equipment: [
-            'Scaffolding 1.7 s40',
-            'Catwalk',
-            'GI Pipe 6m s40',
-            'Swivel Clamp'
-          ]
-        },
-        // 4 items
-        {
-          id: 10,
-          title: 'Valenzuela City',
-          location: 'Valenzuela City',
-          image: 'images/projects/valenzuela.jpg',
-          additional: false,
-          equipment: [
-            'Scaffolding 1.2 s40',
-            'GI Pipe 1.5m',
-            'GI Pipe 4m',
-            'Catwalk'
-          ]
-        },
-        // 3 items
-        {
-          id: 11,
-          title: 'Angeles City',
-          location: 'Pampanga',
-          image: 'images/projects/angeles.jpg',
-          additional: false,
-          equipment: [
-            'Shoring Jack 3.4 meters s40',
-            'GI Pipe 3 meters s20',
-            'Swivel Clamp'
-          ]
-        },
-        // 4 items
-        {
-          id: 12,
-          title: 'Boso Boso',
-          location: 'Antipolo City',
-          image: 'images/projects/bosoboso.jpg',
-          additional: false,
-          equipment: [
-            'Aluma Beam 1.5m',
-            'Aluma Beam 2m',
-            'Aluma Beam 3m',
-            'Aluma Beam 6m'
-          ]
-        },
-        // 3 items
-        {
-          id: 13,
-          title: 'The Infinity',
-          location: 'Angeles City, Pampanga',
-          image: 'images/projects/infinity.jpg',
-          additional: false,
-          equipment: [
-            'Scaffolding',
-            'U Head',
-            'Base Jack'
-          ]
-        },
-        // 2 items
-        {
-          id: 14,
-          title: 'Alviera',
-          location: 'Porac, Pampanga',
-          image: 'images/projects/alviera.jpg',
-          additional: false,
-          equipment: [
-            'Shoring Jack 4 meters s40',
-            'GI Pipe 3 meters s40'
-          ]
-        },
-        // 2 items
-        {
-          id: 15,
-          title: 'Capas',
-          location: 'Tarlac',
-          image: 'images/projects/capas.jpg',
-          additional: false,
-          equipment: [
-            'Scaffolding 1.7 s40',
-            'U Head'
-          ]
-        },
-        // 2 items
-        {
-          id: 16,
-          title: 'Mariveles',
-          location: 'Bataan',
-          image: 'images/projects/mariveles.jpg',
-          additional: false,
-          equipment: [
-            'Scaffolding 1.7',
-            'Catwalk'
-          ]
-        },
-        // 3 items
-        {
-          id: 17,
-          title: 'Adamson University',
-          location: 'Manila',
-          image: 'images/projects/adamsonuniversity.jpg',
-          additional: false,
-          equipment: [
-            'Scaffolding',
-            'Catwalk',
-            'Scaffolding Ladder'
-          ]
-        },
-        // 2 items
-        {
-          id: 18,
-          title: 'Limay',
-          location: 'Bataan',
-          image: 'images/projects/limaybataan.jpg',
-          additional: false,
-          equipment: [
-            'Steel Planks 3 Meters',
-            'Catwalk'
-          ]
-        },
-        // 2 items
-        {
-          id: 19,
-          title: 'Unilab',
-          location: 'Biñan, Laguna',
-          image: 'images/projects/laguna.jpg',
-          additional: false,
-          equipment: [
-            'Scaffolding 1.2×1.7 s40',
-            'U Head .60'
-          ]
-        },
-        // 3 items
-        {
-          id: 20,
-          title: 'Brgy. Pinagbuhatan',
-          location: 'Pasig City',
-          image: 'images/projects/pasig.jpg',
-          additional: false,
-          equipment: [
-            'Scaffolding 1.2×1.7 s40',
-            'Scaffolding Ladder',
-            'Steel Planks 3 Meters'
-          ]
-        },
-        // 1 item
-        {
-          id: 21,
-          title: 'BYD',
-          location: 'Mandaluyong',
-          image: 'images/projects/bydmandaluyong.jpg',
-          additional: false,
-          equipment: [
-            'Scaffolding 1.7'
-          ]
-        },
-        // 1 item
-        {
-          id: 22,
-          title: 'DHvS',
-          location: 'Pampanga',
-          image: 'images/projects/dhvs.jpg',
-          additional: false,
-          equipment: [
-            'Shoring Jack 3.8m'
-          ]
-        },
-        // 1 item
-        {
-          id: 23,
-          title: 'San Fernando',
-          location: 'Pampanga',
-          image: 'images/projects/sfpampanga.jpg',
-          additional: false,
-          equipment: [
-            'Shoring Jack 3.4m'
-          ]
-        },
-        // 1 item
-        {
-          id: 24,
-          title: 'Wilcon',
-          location: 'Baguio City',
-          image: 'images/projects/wilconbaguio.jpg',
-          additional: false,
-          equipment: [
-            'Scaffolding 1.7 s40'
-          ]
-        },
-        // 1 item
-        {
-          id: 25,
-          title: 'Manila',
-          location: 'Manila',
-          image: 'images/projects/manila.jpg',
-          additional: false,
-          equipment: [
-            'Catwalk'
-          ]
-        },
-        // 1 item
-        {
-          id: 26,
-          title: 'Muntinlupa City',
-          location: 'Muntinlupa City',
-          image: 'images/projects/muntinlupa.jpg',
-          additional: false,
-          equipment: [
-            'Scaffolding 1.2 s40'
-          ]
-        }
-      ];
-
-      // ===== RENDER PROJECT CARDS =====
-      const grid = document.getElementById('projectGrid');
-      if (grid) {
-        projects.forEach(p => {
-          const card = document.createElement('div');
-          card.className = 'project-card';
-          card.style.backgroundImage = `url('${p.image}')`;
-          card.style.cursor = 'pointer';
-          card.dataset.projectId = p.id;
-
-          card.innerHTML = `
-            <div class="project-info">
-              <span class="project-location">${p.location}${p.additional ? ' · Additional Order' : ''}</span>
-              <h3>${p.title}</h3>
-              <span class="view-details">
-                View Details
-                <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </span>
-            </div>
-          `;
-
-          card.addEventListener('click', function() {
-            openProjectLightbox(p);
-          });
-
-          grid.appendChild(card);
-        });
-      }
-
-      // ===== LIGHTBOX LOGIC =====
-      const lightbox = document.getElementById('projectLightbox');
-      const lbImage = document.getElementById('lbImage');
-      const lbTitle = document.getElementById('lbTitle');
-      const lbLocation = document.getElementById('lbLocation');
-      const lbLabel = document.getElementById('lbLabel');
-      const lbEquipment = document.getElementById('lbEquipment');
-      const lbClose = document.getElementById('lbClose');
-
-      function openProjectLightbox(project) {
-        if (!lightbox) return;
-
-        lbImage.src = project.image;
-        lbImage.alt = project.title + ' — ' + project.location;
-        lbTitle.textContent = project.title;
-        lbLocation.textContent = project.location;
-
-        if (project.additional) {
-          lbLabel.textContent = 'Additional Order';
-          lbLabel.classList.add('additional');
-        } else {
-          lbLabel.textContent = 'Project';
-          lbLabel.classList.remove('additional');
-        }
-
-        // Build equipment list
-        lbEquipment.innerHTML = '';
-        project.equipment.forEach(item => {
-          const li = document.createElement('li');
-          li.textContent = item;
-          lbEquipment.appendChild(li);
-        });
-
-        lightbox.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function closeProjectLightbox() {
-        if (!lightbox) return;
-        lightbox.classList.remove('active');
-        document.body.style.overflow = '';
-      }
-
-      if (lbClose) lbClose.addEventListener('click', closeProjectLightbox);
-      if (lightbox) {
-        lightbox.addEventListener('click', function(e) {
-          if (e.target === lightbox) closeProjectLightbox();
-        });
-      }
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && lightbox && lightbox.classList.contains('active')) {
-          closeProjectLightbox();
-        }
-      });
-
-    });
-  </script>
 </body>
+
 </html>
